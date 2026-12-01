@@ -1,7 +1,9 @@
 package com.example.test;
 
 
+import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
+import org.junit.Test;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -95,5 +97,11 @@ public class HutoolTest {
             //System.out.println(ipstr);
         }
         return ip;
+    }
+
+    @Test
+    public void test01() {
+        String s = StrUtil.padPre("3", 3, "0");
+        System.out.println(s);
     }
 }

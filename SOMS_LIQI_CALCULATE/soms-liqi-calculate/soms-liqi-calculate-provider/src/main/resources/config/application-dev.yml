@@ -1,0 +1,178 @@
+#开发环境配置
+spring:
+  cloud:
+    nacos:
+      discovery:
+        #        server-addr: 101.133.153.230:8848
+        server-addr: 127.0.0.1:8848
+  datasource:
+    #数据库配置
+    name: dev
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: oracle.jdbc.driver.OracleDriver
+    url: jdbc:oracle:thin:@127.0.0.1:1521:XE
+    username: IECS
+    password: IECS@dnt24
+    initial-size: 1
+    minIdle: 1
+    maxActive: 5
+    maxWait: 6000
+    timeBetweenEvictionRunsMillis: 60000
+    minEvictableIdleTimeMillis: 300000
+    validationQuery: select 1 from dual
+    testWhileIdle: true
+    testOnBorrow: true
+    testOnReturn: true
+    poolPreparedStatements: true
+    maxPoolPreparedStatementPerConnectionSize: 100
+    filters: stat,wall,logback
+    useGlobalDataSourceStat: true
+    connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+    second: #数据源2
+      type: com.alibaba.druid.pool.DruidDataSource
+      username: root
+      password: root
+      driver-class-name: org.apache.iotdb.jdbc.IoTDBDriver
+      #      url: jdbc:iotdb://192.168.0.172:6667/
+      url: jdbc:iotdb://127.0.0.1:6667/
+      initial-size: 1
+      min-idle: 1
+      max-active: 5
+      max-wait: 60000
+      remove-abandoned: true
+      remove-abandoned-timeout: 30
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      test-while-idle: false
+      test-on-borrow: false
+      test-on-return: false
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    timeout: 5000
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1
+        max-idle: 8
+        min-idle: 0
+
+  kafka:
+    bootstrap-servers: 127.0.0.1:9092
+    producer:
+      # 0-不应答。1-leader 应答。all-所有 leader 和 follower 应答。
+      acks: 1
+      #  重试次数
+      retries: 0
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      batch-size: 16384
+      buffer-memory: 33554432
+      properties:
+        linger:
+          ms: 5
+          #Kafka拦截器配置
+#        interceptor:
+#          classes: com.nav.calculate.interceptor.kafka.TimeStampInterceptor
+    consumer:
+      # 消费者组ID
+      group-id: soms-nav-calculate-consumer
+      # 是否自动提交偏移量
+      enable-auto-commit: true
+      # 配置消费者消息offset是否自动重置(消费者重连会能够接收最开始的消息)
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      # max-poll-records: 每次调用 poll() 方法时，消费者从 Kafka 拉取的最大记录数。设置为 200 表示每次拉取最多 200 条记录，这可以帮助平衡处理能力和避免阻塞
+      max-poll-records: 200
+      # session-timeout-ms: 消费者会话超时时间，如果在此时间内没有收到消费者的心跳，Kafka 会认为该消费者已经死亡，并将其分区重新分配给其他消费者
+#      session-timeout-ms: 10000
+      # heartbeat-interval-ms: 消费者发送心跳的间隔时间，用于确保消费者与 Kafka 保持连接
+      heartbeat-interval: 3000
+      # 每次调用 poll() 方法时，Kafka 消费者端最少需要拉取的字节数。如果没有足够的数据，Kafka 将等待更多的数据到达后再返回。
+      fetch-min-size: 1
+      # 每次调用 poll() 方法时，Kafka 消费者端最多等待的时间。如果在此时间内没有足够的数据达到 fetch-min-bytes，Kafka 将返回当前可用的数据
+      fetch-max-wait: 500
+      properties:
+        session:
+          timeout:
+            ms: 10000
+#        fetch:
+#          min:
+#            bytes: 1
+        spring.json.trusted.packages: '*'
+#        spring:
+#          json:
+#            trusted:
+#              packages: com.nav.*
+    # Kafka Consumer Listener 监听器配置 (boot 2.1.X 版本中，该配置项暂时未被启用，2.2.X 版本中才被启用)
+    listener:
+      missing-topics-fatal: false # 消费监听接口监听的主题不存在时，默认会报错。所以通过设置为 false ，解决报错
+    second: #数据源2
+#      bootstrap-servers: 127.0.0.1:9092
+      bootstrap-servers: 122.112.220.88:29192,122.112.220.88:29292,122.112.220.88:29392
+      producer:
+        acks: 1
+        retries: 0
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+        batch-size: 16384
+        buffer-memory: 33554432
+        properties:
+          linger:
+            ms: 5
+      consumer:
+        group-id: soms-nav-calculate-consumer
+        enable-auto-commit: true
+        auto-offset-reset: latest
+        key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+        max-poll-records: 200
+        heartbeat-interval: 3000
+        fetch-min-size: 1
+        fetch-max-wait: 500
+        properties:
+          session:
+            timeout:
+              ms: 10000
+          spring:
+            json:
+              trusted:
+                packages: '*'
+      # Kafka Consumer Listener 监听器配置 (boot 2.1.X 版本中，该配置项暂时未被启用，2.2.X 版本中才被启用)
+      listener:
+        missing-topics-fatal: false # 消费监听接口监听的主题不存在时，默认会报错。所以通过设置为 false ，解决报错
+
+
+  iotdb:
+    username: root
+    password: root
+    ip: 127.0.0.1
+    port: 6667
+    maxSize: 2
+
+xxl:
+  job:
+    admin:
+      addresses: http://192.168.0.220:8080/xxl-job-admin  # 调度中心部署跟地址 [选填]：如调度中心集群部署存在多个地址则用逗号分隔。执行器将会使用该地址进行"执行器心跳注册"和"任务结果回调"；为空则关闭自动注册；
+    executor:
+      appname: nav # 执行器AppName [选填]：执行器心跳注册分组依据；为空则关闭自动注册
+      ip:  # 执行器IP [选填]：默认为空表示自动获取IP，多网卡时可手动设置指定IP，该IP不会绑定Host仅作为通讯实用；地址信息用于 "执行器注册" 和 "调度中心请求并触发任务"；
+      port: 0  # 执行器端口号 [选填]：小于等于0则自动获取；默认端口为9999，单机部署多个执行器时，注意要配置不同执行器端口；
+      logpath:  # 执行器运行日志文件存储磁盘路径 [选填] ：需要对该路径拥有读写权限；为空则使用默认路径；
+      logretentiondays: 5  # 执行器日志保存天数 [选填] ：值大于3时生效，启用执行器Log文件定期清理功能，否则不生效；
+    accessToken:  # 执行器通讯TOKEN [选填]：非空时启用；
+#mybatis显示sql，需要debug日志级别
+logging:
+  level:
+    com.nav.calculate.mapper: debug
+config:
+  swagger2:
+    enabled: true
+
+
+
+kafka:
+  topic:
+    truckNoArr: real_data_report_H818
+    truckNumPartitions: 1

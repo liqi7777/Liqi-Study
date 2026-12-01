@@ -1,0 +1,129 @@
+server:
+  port: 8500
+  compression:
+    mime-types: application/json,application/xml,application/javascript,text/xml,text/html,text/plain,text/css,text/javascript
+    enabled: true
+  tomcat:
+    accesslog:
+      buffered: true
+      directory: /opt/webserver/logs/${spring.application.name}/tomcat/accesslog
+      pattern: common
+      file-date-format: .yyyy-MM-dd
+      prefix: access_log
+      rename-on-rotate: false
+      request-attributes-enabled: false
+      rotate: true
+      suffix: .log
+    min-spare-threads: 100
+    connection-timeout: 600000
+    accept-count: 1000
+    max-threads: 800
+spring:
+  http:
+    encoding:
+      force: true
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  profiles:
+    active: dev
+  application:
+    name: soms-nav-calculate-provider
+  main:
+    allow-bean-definition-overriding: true
+  cache:
+    type: redis
+  datasource:
+    #使用druid数据源
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: oracle.jdbc.OracleDriver
+    druid:
+      initial-size: 2
+      minIdle: 1
+      maxActive: 10
+      maxWait: 60000
+      timeBetweenEvictionRunsMillis: 60000
+      minEvictableIdleTimeMillis: 300000
+      validationQuery: select 1 from dual
+      testWhileIdle: true
+      testOnBorrow: false
+      testOnReturn: false
+      filters: stat,wall,slf4j
+      filter:
+        stat:
+          log-slow-sql: true
+  thymeleaf:
+    cache: false
+    mode: HTML5
+    prefix: classpath:/templates/
+    encoding: UTF-8
+    suffix: .html
+  mvc:
+    static-path-pattern: /static/**
+  resources:
+    static-locations: classpath:/static/
+mybatis-plus:
+  typeAliasesPackage: com.nav.calculate.entity
+  mapperLocations: classpath:mapper/*.xml
+  configuration:
+    Jdbc_type_for_null: 'null'
+    cache-enabled: true   #开启二级缓存
+    lazy-loading-enabled: true
+    multiple-result-sets-enabled: true
+    use-column-label: true
+    use-generated-keys: false
+    default-executor-type: simple
+    default-statement-timeout: 5000
+    map-underscore-to-camel-case: true    #开启驼峰命名
+#pagehelper分页插件
+pagehelper:
+  helperDialect: oracle9i
+  reasonable: true
+  supportMethodsArguments: true
+  params: count=countSql
+# 自定义的连接mqtt broker时的属性配置
+mqtt-properties:
+  cleanSession: false
+  connectionTimeout: 3
+  keepAliveInterval: 5
+  # 此属性设置为true的话，连接断开会自动重连
+  automaticReconnect: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - hystrix.stream   #熔断监控端点
+          - health     #admin监控端点
+          - info       #信息监控端点
+  health:
+    db:
+      enabled: false
+info:
+  app.name: ${spring.application.name}
+  app.description: demo
+  company.name: ${company.name}
+  build.artifactId: ${spring.application.name}
+  build.version: $project.version$
+feign:
+  hystrix:
+    enabled: true
+hystrix.command.default.execution.isolation.thread.timeoutInMilliseconds: 75000
+
+ribbon:
+  ReadTimeout: 150000
+  ConnectTimeout: 150000
+  MaxAutoRetries: 1
+  MaxAutoRetriesNextServer: 3
+async:
+  executor:
+    thread:
+      core_pool_size: 20
+      max_pool_size: 100
+      keepAliveTime: 10
+      queue_capacity: 0
+      name:
+        prefix: somsAnvCalculate-async-service-
+
+knife4j:
+  enable: true

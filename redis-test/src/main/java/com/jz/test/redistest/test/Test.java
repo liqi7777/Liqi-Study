@@ -8,45 +8,30 @@ import cn.hutool.core.date.DateUnit;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.date.LocalDateTimeUtil;
 import cn.hutool.core.map.MapUtil;
-import cn.hutool.core.math.MathUtil;
-import cn.hutool.core.thread.ExecutorBuilder;
-import cn.hutool.core.thread.ThreadFactoryBuilder;
-import cn.hutool.core.util.IdUtil;
-import cn.hutool.core.util.NumberUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.crypto.SecureUtil;
 import cn.hutool.http.HttpRequest;
-import cn.hutool.http.HttpUtil;
 import cn.hutool.json.JSONUtil;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson.TypeReference;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.alibaba.fastjson.support.spring.PropertyPreFilters;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
-import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import com.google.common.base.Joiner;
-import com.google.common.collect.Comparators;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
 import com.jz.test.redistest.config.SpringContext;
 import com.jz.test.redistest.domain.*;
 import com.jz.test.redistest.test.httpTest.HttpUtils;
-import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.SystemUtils;
-import org.apache.hadoop.hbase.classification.InterfaceAudience;
-import org.apache.hadoop.io.Text;
-import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.Assert;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
@@ -54,16 +39,15 @@ import java.lang.reflect.Type;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.nio.charset.StandardCharsets;
-import java.security.PrivateKey;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.concurrent.*;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.BiFunction;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.DoubleStream;
 
 /**
  * @version 1.0
@@ -1502,9 +1486,76 @@ public class Test {
 
     @org.junit.Test
     public void test65() {
-        User user = new User();
-        user.setName("liqi");
-        log.info("{}", JSONObject.toJSONString(user));
+        // String s = "[[0,1.1,1.2,1,1,1],[0,0,0,0,0,0]]";
+        // List<List> lists = JSONObject.parseArray(s, List.class);
+        // System.out.println(JSONObject.toJSONString(lists));
+        // String s2 = "abc";
+        // String substring = s2.substring(1, 2);
+        // System.out.println(substring);
+        // System.out.println("12-1".compareTo("1201"));
+
+        List<String> sourceNbBayMap = new ArrayList<>(2);
+        List<List<BigDecimal>> sourceNbbayHeight = new ArrayList<>(2);
+        sourceNbBayMap.add("000000");
+        sourceNbBayMap.add("000000");
+
+        sourceNbbayHeight.add(Arrays.stream("0.1,0,0,0,0,0".split(","))
+                .map(s -> new BigDecimal(s))
+                .collect(Collectors.toList()));
+        sourceNbbayHeight.add(Arrays.stream("0,0,0,0,0,0".split(","))
+                .map(s -> new BigDecimal(s))
+                .collect(Collectors.toList()));
+
+
+        System.out.println(JSONObject.toJSONString(sourceNbBayMap));
+        System.out.println(JSONObject.toJSONString(sourceNbbayHeight));
+    }
+
+    @org.junit.Test
+    public void test66() {
+        // String location = "E0567044";
+        // String areaNo = StrUtil.sub(location, 0, 3);
+        // String bayNo = StrUtil.sub(location, 3, 5);
+        // String originAreaBayNo = areaNo + bayNo;
+        // String rowNo = StrUtil.sub(location, 5, 7);
+        // String tierNo = StrUtil.sub(location, 7, 8);
+        // System.out.println(originAreaBayNo + rowNo + tierNo);
+
+        boolean boolValue = true;
+        String formatted = String.format("布尔值是: %b", boolValue);
+        System.out.println(formatted);
+        boolean inter=true;
+        boolean inter2=false;
+        String format = String.format("5.红绿灯日志,inter:%b,inter2:%b", inter, inter2);
+        System.out.println(format);
+
+        String json = "[[8.6,8.6,8.6,8.6,8.6,8.6],[8.6,8.6,8.6,8.6,8.6,8.6]]";
+        // 使用 parseArray 方法将 JSON 字符串转换为 List<List<String>>
+        List<List<BigDecimal>> listOfLists = JSON.parseObject(json, new TypeReference<List<List<BigDecimal>>>() {});
+
+        System.out.println(listOfLists);
+
+        Objects s2 = null;
+        String local = Optional.ofNullable(s2).map(String::valueOf).orElse("local");
+        System.out.println(local);
+    }
+
+
+    @org.junit.Test
+    public void test68() {
+        // String s = StrUtil.fillBefore("01", '0', 2);
+        // System.out.println(s);
+        StringBuilder cntrHeightImg = new StringBuilder();
+        Map<String, String> rowMap = new HashMap<>();
+        for (int i = 1; i <= 12; i++) {
+            String orDefault = rowMap.getOrDefault(String.valueOf(i), "0");
+            cntrHeightImg.append(orDefault);
+        }
+        System.out.println(cntrHeightImg);
+    }
+
+    @org.junit.Test
+    public void test69() {
     }
 }
 

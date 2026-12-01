@@ -2,11 +2,13 @@ package com.jz.test.redistest.test;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
+import org.junit.Test;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * @author liqi
@@ -43,5 +45,16 @@ public class MultimapTest {
         System.out.println("输出Multimap所有的value值========");
         Collection<String> values = multimap.values();
         System.out.println(values);
+    }
+
+    @Test
+    public void test() {
+        Map<String, Integer> taskRoadRefreshNumMap = new ConcurrentHashMap<>();
+        taskRoadRefreshNumMap.merge("A", 1, Integer::sum);
+        System.out.println(taskRoadRefreshNumMap);
+        taskRoadRefreshNumMap.merge("A", 1, Integer::sum);
+        System.out.println(taskRoadRefreshNumMap);
+        taskRoadRefreshNumMap.clear();
+        System.out.println(taskRoadRefreshNumMap);
     }
 }

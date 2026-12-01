@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nav.calculate.mapper.IecsMapRegionMapper">
+    <resultMap id="BaseResultMap" type="com.nav.calculate.entity.PO.IecsMapRegion">
+        <!--@mbg.generated-->
+        <!--@Table IECS_MAP_REGION-->
+        <id column="RESION_ID" jdbcType="DECIMAL" property="resionId"/>
+        <result column="REGION_CODE" jdbcType="VARCHAR" property="regionCode"/>
+        <result column="REGION_NAME" jdbcType="VARCHAR" property="regionName"/>
+        <result column="WKT" jdbcType="VARCHAR" property="wkt"/>
+        <result column="REGION_TYPE" jdbcType="DECIMAL" property="regionType"/>
+        <result column="DISTANCE_FIR" jdbcType="DECIMAL" property="distanceFir"/>
+        <result column="DISTANCE_SEC" jdbcType="DECIMAL" property="distanceSec"/>
+        <result column="CENTRAL_POINT" jdbcType="VARCHAR" property="centralPoint"/>
+        <result column="FIGURE_TYPE" jdbcType="DECIMAL" property="figureType"/>
+        <result column="CROSSROADS_TYPE" jdbcType="VARCHAR" property="crossroadsType"/>
+        <result column="CROSSROADS_CODE" jdbcType="VARCHAR" property="crossroadsCode"/>
+        <result column="SHIP_NO" jdbcType="VARCHAR" property="shipNo"/>
+        <result column="VESSEL_PLACE" jdbcType="VARCHAR" property="vesselPlace"/>
+        <result column="BOX_NO" jdbcType="VARCHAR" property="boxNo"/>
+        <result column="VESSEL_PLACE2" jdbcType="VARCHAR" property="vesselPlace2"/>
+        <result column="SHIP_NO2" jdbcType="VARCHAR" property="shipNo2"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        <!--@mbg.generated-->
+        RESION_ID,
+        REGION_CODE,
+        REGION_NAME,
+        WKT,
+        REGION_TYPE,
+        DISTANCE_FIR,
+        DISTANCE_SEC,
+        CENTRAL_POINT,
+        FIGURE_TYPE,
+        CROSSROADS_TYPE,
+        CROSSROADS_CODE,
+        SHIP_NO,
+        VESSEL_PLACE,
+        BOX_NO,
+        VESSEL_PLACE2,
+        SHIP_NO2
+    </sql>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+        <!--@mbg.generated-->
+        select
+        <include refid="Base_Column_List"/>
+        from IECS_MAP_REGION
+        where RESION_ID = #{resionId,jdbcType=DECIMAL}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+        <!--@mbg.generated-->
+        delete
+        from IECS_MAP_REGION
+        where RESION_ID = #{resionId,jdbcType=DECIMAL}
+    </delete>
+    <insert id="insert" parameterType="com.nav.calculate.entity.PO.IecsMapRegion">
+        <!--@mbg.generated-->
+        insert into IECS_MAP_REGION (RESION_ID, REGION_CODE, REGION_NAME,
+                                     WKT, REGION_TYPE, DISTANCE_FIR,
+                                     DISTANCE_SEC, CENTRAL_POINT, FIGURE_TYPE,
+                                     CROSSROADS_TYPE, CROSSROADS_CODE, SHIP_NO,
+                                     VESSEL_PLACE, BOX_NO, VESSEL_PLACE2,
+                                     SHIP_NO2)
+        values (#{resionId,jdbcType=DECIMAL}, #{regionCode,jdbcType=VARCHAR}, #{regionName,jdbcType=VARCHAR},
+                #{wkt,jdbcType=VARCHAR}, #{regionType,jdbcType=DECIMAL}, #{distanceFir,jdbcType=DECIMAL},
+                #{distanceSec,jdbcType=DECIMAL}, #{centralPoint,jdbcType=VARCHAR}, #{figureType,jdbcType=DECIMAL},
+                #{crossroadsType,jdbcType=VARCHAR}, #{crossroadsCode,jdbcType=VARCHAR}, #{shipNo,jdbcType=VARCHAR},
+                #{vesselPlace,jdbcType=VARCHAR}, #{boxNo,jdbcType=VARCHAR}, #{vesselPlace2,jdbcType=VARCHAR},
+                #{shipNo2,jdbcType=VARCHAR})
+    </insert>
+    <insert id="insertSelective" parameterType="com.nav.calculate.entity.PO.IecsMapRegion">
+        <!--@mbg.generated-->
+        insert into IECS_MAP_REGION
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="resionId != null">
+                RESION_ID,
+            </if>
+            <if test="regionCode != null">
+                REGION_CODE,
+            </if>
+            <if test="regionName != null">
+                REGION_NAME,
+            </if>
+            <if test="wkt != null">
+                WKT,
+            </if>
+            <if test="regionType != null">
+                REGION_TYPE,
+            </if>
+            <if test="distanceFir != null">
+                DISTANCE_FIR,
+            </if>
+            <if test="distanceSec != null">
+                DISTANCE_SEC,
+            </if>
+            <if test="centralPoint != null">
+                CENTRAL_POINT,
+            </if>
+            <if test="figureType != null">
+                FIGURE_TYPE,
+            </if>
+            <if test="crossroadsType != null">
+                CROSSROADS_TYPE,
+            </if>
+            <if test="crossroadsCode != null">
+                CROSSROADS_CODE,
+            </if>
+            <if test="shipNo != null">
+                SHIP_NO,
+            </if>
+            <if test="vesselPlace != null">
+                VESSEL_PLACE,
+            </if>
+            <if test="boxNo != null">
+                BOX_NO,
+            </if>
+            <if test="vesselPlace2 != null">
+                VESSEL_PLACE2,
+            </if>
+            <if test="shipNo2 != null">
+                SHIP_NO2,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="resionId != null">
+                #{resionId,jdbcType=DECIMAL},
+            </if>
+            <if test="regionCode != null">
+                #{regionCode,jdbcType=VARCHAR},
+            </if>
+            <if test="regionName != null">
+                #{regionName,jdbcType=VARCHAR},
+            </if>
+            <if test="wkt != null">
+                #{wkt,jdbcType=VARCHAR},
+            </if>
+            <if test="regionType != null">
+                #{regionType,jdbcType=DECIMAL},
+            </if>
+            <if test="distanceFir != null">
+                #{distanceFir,jdbcType=DECIMAL},
+            </if>
+            <if test="distanceSec != null">
+                #{distanceSec,jdbcType=DECIMAL},
+            </if>
+            <if test="centralPoint != null">
+                #{centralPoint,jdbcType=VARCHAR},
+            </if>
+            <if test="figureType != null">
+                #{figureType,jdbcType=DECIMAL},
+            </if>
+            <if test="crossroadsType != null">
+                #{crossroadsType,jdbcType=VARCHAR},
+            </if>
+            <if test="crossroadsCode != null">
+                #{crossroadsCode,jdbcType=VARCHAR},
+            </if>
+            <if test="shipNo != null">
+                #{shipNo,jdbcType=VARCHAR},
+            </if>
+            <if test="vesselPlace != null">
+                #{vesselPlace,jdbcType=VARCHAR},
+            </if>
+            <if test="boxNo != null">
+                #{boxNo,jdbcType=VARCHAR},
+            </if>
+            <if test="vesselPlace2 != null">
+                #{vesselPlace2,jdbcType=VARCHAR},
+            </if>
+            <if test="shipNo2 != null">
+                #{shipNo2,jdbcType=VARCHAR},
+            </if>
+        </trim>
+    </insert>
+    <update id="updateByPrimaryKeySelective" parameterType="com.nav.calculate.entity.PO.IecsMapRegion">
+        <!--@mbg.generated-->
+        update IECS_MAP_REGION
+        <set>
+            <if test="regionCode != null">
+                REGION_CODE = #{regionCode,jdbcType=VARCHAR},
+            </if>
+            <if test="regionName != null">
+                REGION_NAME = #{regionName,jdbcType=VARCHAR},
+            </if>
+            <if test="wkt != null">
+                WKT = #{wkt,jdbcType=VARCHAR},
+            </if>
+            <if test="regionType != null">
+                REGION_TYPE = #{regionType,jdbcType=DECIMAL},
+            </if>
+            <if test="distanceFir != null">
+                DISTANCE_FIR = #{distanceFir,jdbcType=DECIMAL},
+            </if>
+            <if test="distanceSec != null">
+                DISTANCE_SEC = #{distanceSec,jdbcType=DECIMAL},
+            </if>
+            <if test="centralPoint != null">
+                CENTRAL_POINT = #{centralPoint,jdbcType=VARCHAR},
+            </if>
+            <if test="figureType != null">
+                FIGURE_TYPE = #{figureType,jdbcType=DECIMAL},
+            </if>
+            <if test="crossroadsType != null">
+                CROSSROADS_TYPE = #{crossroadsType,jdbcType=VARCHAR},
+            </if>
+            <if test="crossroadsCode != null">
+                CROSSROADS_CODE = #{crossroadsCode,jdbcType=VARCHAR},
+            </if>
+            <if test="shipNo != null">
+                SHIP_NO = #{shipNo,jdbcType=VARCHAR},
+            </if>
+            <if test="vesselPlace != null">
+                VESSEL_PLACE = #{vesselPlace,jdbcType=VARCHAR},
+            </if>
+            <if test="boxNo != null">
+                BOX_NO = #{boxNo,jdbcType=VARCHAR},
+            </if>
+            <if test="vesselPlace2 != null">
+                VESSEL_PLACE2 = #{vesselPlace2,jdbcType=VARCHAR},
+            </if>
+            <if test="shipNo2 != null">
+                SHIP_NO2 = #{shipNo2,jdbcType=VARCHAR},
+            </if>
+        </set>
+        where RESION_ID = #{resionId,jdbcType=DECIMAL}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.nav.calculate.entity.PO.IecsMapRegion">
+        <!--@mbg.generated-->
+        update IECS_MAP_REGION
+        set REGION_CODE     = #{regionCode,jdbcType=VARCHAR},
+            REGION_NAME     = #{regionName,jdbcType=VARCHAR},
+            WKT             = #{wkt,jdbcType=VARCHAR},
+            REGION_TYPE     = #{regionType,jdbcType=DECIMAL},
+            DISTANCE_FIR    = #{distanceFir,jdbcType=DECIMAL},
+            DISTANCE_SEC    = #{distanceSec,jdbcType=DECIMAL},
+            CENTRAL_POINT   = #{centralPoint,jdbcType=VARCHAR},
+            FIGURE_TYPE     = #{figureType,jdbcType=DECIMAL},
+            CROSSROADS_TYPE = #{crossroadsType,jdbcType=VARCHAR},
+            CROSSROADS_CODE = #{crossroadsCode,jdbcType=VARCHAR},
+            SHIP_NO         = #{shipNo,jdbcType=VARCHAR},
+            VESSEL_PLACE    = #{vesselPlace,jdbcType=VARCHAR},
+            BOX_NO          = #{boxNo,jdbcType=VARCHAR},
+            VESSEL_PLACE2   = #{vesselPlace2,jdbcType=VARCHAR},
+            SHIP_NO2        = #{shipNo2,jdbcType=VARCHAR}
+        where RESION_ID = #{resionId,jdbcType=DECIMAL}
+    </update>
+</mapper>

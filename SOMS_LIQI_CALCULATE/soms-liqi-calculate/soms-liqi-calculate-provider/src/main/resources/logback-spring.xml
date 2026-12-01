@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="false" scan="true" scanPeriod="60 second">
+    <contextListener class="com.ofpay.logback.TtlMdcListener"/>
+    <!-- 控制台打印 -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder charset="UTF-8">
+            <pattern>%X{traceId} -%d{yyyy-MM-dd HH:mm:ss.SSS}- [%thread] %-5level %logger{36}:%L- %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Logger 根目录 -->
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+    </root>
+
+</configuration>
