@@ -8,6 +8,11 @@ import java.util.Arrays;
  * create  2026/12/1 10:41
  */
 
+/**
+ * Floyd 全源最短距离的最小演示：矩阵下标 0～3 对应 A～D。
+ * 外层 k 依次允许各节点作为中转点，dist[i][j] 比较原距离与经 k 的距离。
+ * 正无穷表示没有已知路径；该示例只计算距离，不保存路径的下一跳。
+ */
 public class FloydDemo {
 
     private static final double INF =

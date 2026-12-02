@@ -6,6 +6,13 @@ import java.util.*;
  * @author liqi
  * create  2026/12/1 10:57
  */
+/**
+ * Floyd 全源最短路径：适合节点数较少、需要反复查询任意两点的场景。
+ * graph 保存原始有向边，dist 保存计算结果，next[i][j] 保存从 i 去 j 的第一跳。
+ * 三重循环依次引入中转点，时间复杂度 O(V³)，矩阵空间复杂度 O(V²)。
+ * 添加、修改或删除道路后必须重新调用 calculate；不可达距离为正无穷、路径为空。
+ * 重复添加同一有向边保留较小权重；updateEdge 则直接替换该方向的权重。
+ */
 public class FloydAlgorithm {
 
     private static final double INF =
@@ -176,6 +183,7 @@ public class FloydAlgorithm {
 
                         dist[i][j] = newDist;
 
+                        // 经 k 更短时，从 i 出发的第一跳与前往 k 的第一跳相同。
                         next[i][j] = next[i][k];
                     }
                 }
