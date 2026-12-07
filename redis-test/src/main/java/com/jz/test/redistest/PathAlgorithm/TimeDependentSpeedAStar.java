@@ -10,6 +10,7 @@ import java.util.*;
 /**
  * TD-A*：分时速度积分，时间秒、距离米、速度米/秒。
  */
+
 /**
  * 时变速度 A* 示例。时间为秒、距离为米、速度为米/秒，坐标也使用米。
  * 道路速度按时间分段，跨越分段边界时逐段累计行驶距离；区间外使用默认速度。
@@ -89,8 +90,9 @@ public class TimeDependentSpeedAStar {
          * 分时速度积分：跨越速度变化点，直到走完整条道路。
          */
         public double getTravelTime(double enterTime) {
-            if (!Double.isFinite(enterTime))
+            if (!Double.isFinite(enterTime)) {
                 throw new IllegalArgumentException("进入时间非法");
+            }
             // remaining 是尚未走完的距离，now 是模拟行驶过程中的当前时刻。
             double remaining = length;
             double now = enterTime;
@@ -98,8 +100,9 @@ public class TimeDependentSpeedAStar {
             int index = 0;
             while (remaining > 0) {
                 // 跳过已经结束的速度区间
-                while (index < periods.size() && now >= periods.get(index).end)
+                while (index < periods.size() && now >= periods.get(index).end) {
                     index++;
+                }
                 // 默认认为当前不在分时区间内，下一次变化之前使用默认速度。
                 double speed = defaultSpeed;
                 double nextChange = Double.POSITIVE_INFINITY;
@@ -118,8 +121,9 @@ public class TimeDependentSpeedAStar {
                 // 如果当前速度一直保持，完成剩余路程需要的时间。
                 double requiredTime = remaining / speed;
                 // 能在下一次速度变化前走完全程时，直接返回累计耗时。
-                if (requiredTime <= availableTime)
+                if (requiredTime <= availableTime) {
                     return (now - enterTime) + requiredTime;
+                }
                 // 当前分段内无法到达终点，扣除本段走过的距离并跳到变化时刻。
                 remaining -= speed * availableTime;
                 now = nextChange;
