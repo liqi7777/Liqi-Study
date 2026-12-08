@@ -248,7 +248,7 @@ public class AStarAlgorithm {
 
             String u = current.id;
 
-            // 跳过失效的旧记录
+            // 跳过实效的旧记录
             if (current.g >
                     gScore.getOrDefault(
                             u, Double.POSITIVE_INFINITY)) {
