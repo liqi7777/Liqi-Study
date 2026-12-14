@@ -281,11 +281,11 @@
         </dependency>
 
 
-        <dependency>
-            <groupId>com.jz.digital</groupId>
-            <artifactId>soms-digital-twin</artifactId>
-            <version>1.5.5</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.jz.digital</groupId>-->
+<!--            <artifactId>soms-digital-twin</artifactId>-->
+<!--            <version>1.5.5</version>-->
+<!--        </dependency>-->
 
         <dependency>
             <groupId>com.github.xjs</groupId>

@@ -1,7 +1,6 @@
 package cn.zuster.sse.controller;
 
 import cn.zuster.sse.service.SseService;
-import com.sun.tools.javac.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +13,8 @@ import reactor.core.publisher.Mono;
 
 import java.time.Duration;
 import java.time.LocalTime;
+import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
 
@@ -57,7 +58,7 @@ public class SseStreamTestController {
 
     // 模拟数据库异步查询
     private CompletableFuture<List<String>> mockDatabaseQuery(int batch) {
-        return CompletableFuture.supplyAsync(() -> List.of(
+        return CompletableFuture.supplyAsync(() -> Arrays.asList(
                 "Data Batch " + batch + "-1",
                 "Data Batch " + batch + "-2",
                 "Data Batch " + batch + "-3"
@@ -89,7 +90,7 @@ public class SseStreamTestController {
     // 模拟数据库查询
     private Mono<List<String>> queryDatabase(int batch) {
         // 假设我们按时间分段查询数据，每次查询 3 条
-        return Mono.just(List.of(
+        return Mono.just(Arrays.asList(
                 "Data Batch " + batch + "-1",
                 "Data Batch " + batch + "-2",
                 "Data Batch " + batch + "-3"
